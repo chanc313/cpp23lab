@@ -7,9 +7,21 @@
 需要 GCC 14 或以上。
 
 ```bash
-brew install gcc                        # macOS
+brew install gcc cmake                  # macOS
 ./run.sh examples/00-setup/check.cpp    # 看到「C++23 环境可用」即可
 ```
+
+## 编译示例
+
+`examples/` 下每个 `.cpp` 是一个独立程序，新增文件不用改 `CMakeLists.txt`。
+
+```bash
+cmake -B build                 # 首次配置
+cmake --build build            # 编译全部
+./build/bin/00-setup_check     # 名字由路径得到：00-setup/check.cpp
+```
+
+只想快速跑一个文件，用 `./run.sh <文件.cpp>`。
 
 ## 目录
 
