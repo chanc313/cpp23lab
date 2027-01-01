@@ -15,7 +15,7 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang"
    OR (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 14))
     message(FATAL_ERROR
         "当前编译器是 ${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}，需要 GCC 14 或以上。\n"
-        "macOS：brew install gcc，然后删除 build 目录重新配置。")
+        "Ubuntu：sudo apt install g++-14；macOS：brew install gcc。装好后删除 build 目录重新配置。")
 endif()
 
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)

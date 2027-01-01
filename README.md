@@ -7,6 +7,7 @@
 需要 GCC 14 或以上。
 
 ```bash
+sudo apt install g++-14 cmake           # Ubuntu 24.04
 brew install gcc cmake                  # macOS
 ./run.sh examples/00-setup/check.cpp    # 看到「C++23 环境可用」即可
 ```

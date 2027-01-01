@@ -15,7 +15,7 @@ if [ -z "${CXX:-}" ]; then
     done
 fi
 if [ -z "${CXX:-}" ]; then
-    echo "没有找到 GCC 14 或以上。macOS 上运行：brew install gcc" >&2
+    echo "没有找到 GCC 14 或以上。Ubuntu：sudo apt install g++-14；macOS：brew install gcc" >&2
     exit 1
 fi
 
