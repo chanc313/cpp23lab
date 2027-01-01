@@ -4,7 +4,7 @@
 
 ## 开始
 
-需要 GCC 14 或以上。
+需要 GCC 14 或以上
 
 ```bash
 sudo apt install g++-14 cmake           # Ubuntu 24.04
@@ -24,19 +24,3 @@ cmake --build build            # 编译全部
 
 在 VS Code 里打开 `examples/` 下的文件，按 Ctrl+Shift+B（macOS 为 Cmd+Shift+B）即可编译并运行它。
 
-只想快速跑一个文件，用 `./run.sh <文件.cpp>`。
-
-## 目录
-
-| 位置 | 内容 |
-| --- | --- |
-| [docs/outline.md](docs/outline.md) | 学习大纲，共 11 个模块 |
-| [docs/quiz.md](docs/quiz.md) | 摸底题，共 15 题 |
-| `examples/` | 每课的可运行示例，按模块编号 |
-| `log/` | 每日学习记录，一天一个文件 |
-
-## 进度
-
-| 日期 | 内容 |
-| --- | --- |
-| 2026-12-31 | 定大纲，出摸底题 |

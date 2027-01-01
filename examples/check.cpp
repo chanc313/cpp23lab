@@ -1,4 +1,3 @@
-// 环境自检：能编译并输出 "C++23 环境可用" 就说明编译器够用。
 #include <expected>
 #include <generator>
 #include <print>
