@@ -22,6 +22,8 @@ cmake --build build            # 编译全部
 ./build/bin/00-setup_check     # 名字由路径得到：00-setup/check.cpp
 ```
 
+在 VS Code 里打开 `examples/` 下的文件，按 Ctrl+Shift+B（macOS 为 Cmd+Shift+B）即可编译并运行它。
+
 只想快速跑一个文件，用 `./run.sh <文件.cpp>`。
 
 ## 目录

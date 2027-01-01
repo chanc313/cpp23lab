@@ -1,0 +1,44 @@
+{
+    // Ctrl+Shift+B（macOS：Cmd+Shift+B）：编译并运行当前打开的示例
+    // 其他任务：Ctrl+Shift+P → Tasks: Run Task
+    "version": "2.0.0",
+    "options": { "cwd": "${workspaceFolder}" },
+    "presentation": { "clear": true, "showReuseMessage": false },
+    "tasks": [
+        {
+            "label": "CMake：配置",
+            "type": "shell",
+            "command": "cmake -B build",
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake：编译全部",
+            "type": "shell",
+            "command": "cmake --build build",
+            "dependsOn": "CMake：配置",
+            "group": "build",
+            "problemMatcher": {
+                "base": "$gcc",
+                "fileLocation": ["autoDetect", "${workspaceFolder}/build"]
+            }
+        },
+        {
+            // 目标名的规则与 CMakeLists.txt 一致：examples/01-basics/span.cpp -> 01-basics_span
+            "label": "编译并运行当前示例",
+            "type": "shell",
+            "command": "t=$(echo '${relativeFile}' | sed -nE 's#^examples/(.*)[.]cpp$#\\1#p' | tr '/ ' '__'); if [ -z \"$t\" ]; then echo '请先打开 examples/ 下的一个 .cpp 文件'; exit 1; fi; cmake --build build --target \"$t\" && \"./build/bin/$t\"",
+            "dependsOn": "CMake：配置",
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": {
+                "base": "$gcc",
+                "fileLocation": ["autoDetect", "${workspaceFolder}/build"]
+            }
+        },
+        {
+            "label": "CMake：清空 build 目录",
+            "type": "shell",
+            "command": "cmake -E rm -rf build",
+            "problemMatcher": []
+        }
+    ]
+}
